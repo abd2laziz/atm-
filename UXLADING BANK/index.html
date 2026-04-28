@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uxlading BANK</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="atm-box">
+      <div class="screen" id="screen">
+        <div id="v-idle" class="view active">
+          <h1
+            style="text-align: center; margin-top: 100px; color: var(--primary)"
+          >
+            UXLADING BANK
+          </h1>
+          <p style="text-align: center; opacity: 0.6">
+            Xizmat ko'rsatishga tayyor
+          </p>
+          <button onclick="nav('v-pin')" style="margin-top: 125px">
+            Kartani kiritish
+          </button>
+        </div>
+
+        <div id="v-pin" class="view">
+          <h2>PIN kodni kiriting</h2>
+          <div id="pin-display" class="pin-input"></div>
+          <div class="numpad">
+            <button onclick="key(1)">1</button
+            ><button onclick="key(2)">2</button
+            ><button onclick="key(3)">3</button>
+            <button onclick="key(4)">4</button
+            ><button onclick="key(5)">5</button
+            ><button onclick="key(6)">6</button>
+            <button onclick="key(7)">7</button
+            ><button onclick="key(8)">8</button
+            ><button onclick="key(9)">9</button>
+            <button class="sec" onclick="key('C')">C</button
+            ><button onclick="key(0)">0</button
+            ><button class="action" onclick="checkPin()">OK</button>
+          </div>
+          <button class="sec" onclick="nav('v-idle')" style="margin-top: 15px">
+            Bekor qilish
+          </button>
+        </div>
+
+        <div id="auth-header" style="display: none">
+          <div class="status-bar">
+            <span id="bal-txt">Balans: 5,000,000</span>
+            <span id="cb-txt">Cashback: 0</span>
+          </div>
+          <div class="card-visual">
+            <div class="card-chip"></div>
+            <div class="card-num">4067 **** **** 4933</div>
+            <div class="card-holder">A.TOLIBOV</div>
+          </div>
+        </div>
+
+        <div id="v-main" class="view">
+          <div class="menu-grid">
+            <button class="action" onclick="nav('v-pay')">To'lovlar</button>
+            <button class="action" onclick="nav('v-comm')">
+              Kommunal xizmatlar
+            </button>
+            <button onclick="nav('v-cash')">Naqd pul yechish</button>
+            <button onclick="deposit()">Depozit (+500k)</button>
+            <button class="sec" onclick="logout()">Chiqish</button>
+          </div>
+        </div>
+
+        <div id="v-pay" class="view">
+          <h2>Soliqlar va Jarimalar</h2>
+          <div class="menu-grid">
+            <button onclick="pay(120000, 'Daromad solig\'i')">
+              Daromad solig'i
+            </button>
+            <button onclick="pay(450000, 'QQS to\'lovi')">QQS to'lovi</button>
+            <button onclick="pay(230000, 'Aksiz solig\'i')">
+              Aksiz solig'i
+            </button>
+            <button class="sec" onclick="nav('v-fines')">
+              Jarimalar (Radar/Kamar)
+            </button>
+            <button class="sec" onclick="nav('v-mib')">MIB bo'limi</button>
+            <button class="sec" onclick="nav('v-main')">Orqaga</button>
+          </div>
+        </div>
+
+        <div id="v-fines" class="view">
+          <h2>YHXHB Jarimalari</h2>
+          <div class="menu-grid">
+            <button onclick="pay(340000, 'Radar (Tezlik)')">
+              Radar (Tezlik)
+            </button>
+            <button onclick="pay(170000, 'Xavfsizlik kamari')">
+              Xavfsizlik kamari
+            </button>
+            <button class="sec" onclick="nav('v-pay')">Orqaga</button>
+          </div>
+        </div>
+
+        <div id="v-comm" class="view">
+          <h2>Kommunal to'lovlar</h2>
+          <div class="menu-grid">
+            <button onclick="pay(45000, 'Tabiiy Gaz')">Gaz</button>
+            <button onclick="pay(90000, 'Elektr (Svet)')">Svet</button>
+            <button onclick="pay(30000, 'Ichimlik suvi')">Suv</button>
+            <button class="sec" onclick="nav('v-main')">Orqaga</button>
+          </div>
+        </div>
+
+        <div id="v-mib" class="view">
+          <h2>MIB (Majburiy Ijro)</h2>
+          <div class="menu-grid">
+            <button onclick="pay(250000, 'Ijro yig\'imi')">Ijro yig'imi</button>
+            <button onclick="pay(100000, 'Davlat boji')">Davlat boji</button>
+            <button class="sec" onclick="nav('v-pay')">Orqaga</button>
+          </div>
+        </div>
+
+        <div id="v-cash" class="view">
+          <h2>Naqd pul (Komissiya 0.25%)</h2>
+          <div class="menu-grid">
+            <button onclick="pay(50000, 'Naqd', false)">50,000 UZS</button>
+            <button onclick="pay(100000, 'Naqd', false)">100,000 UZS</button>
+            <button onclick="pay(500000, 'Naqd', false)">500,000 UZS</button>
+            <button class="sec" onclick="nav('v-main')">Orqaga</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
